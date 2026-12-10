@@ -1,11 +1,15 @@
+from pydantic import BaseModel
+from fastapi import FastAPI
 import psycopg2
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+app = FastAPI()
 
 conn = psycopg2.connect(
-    dbname="shop",
-    user="postgres",
-    password="111111@N",
-    host="localhost",
-    port="5432"
+    dbname=os.getenv("DB_NAME"), user=os.getenv("DB_USER"), password=os.getenv("DB_PASSWORD"), host="localhost", port="5432"
 )
 
 # 2. Создаем курсор
