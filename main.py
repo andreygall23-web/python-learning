@@ -12,6 +12,7 @@ app = FastAPI()
 def read_root():
     return {"message": "Привет, мир!"}
 
+
 @app.get("/hello")
 def say_hello():
     return {"greeting": "Hello from my API!"}
