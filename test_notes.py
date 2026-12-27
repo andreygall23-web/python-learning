@@ -14,8 +14,15 @@ def test_get_note_by_id():
     assert response.status_code == 404
 
 def test_get_one_note():
-    response = client.get("/notes/4")
+    # Сначала создаём заметку
+    create_resp = client.post("/notes", json={"title": "Для теста", "content": "Текст"})
+    assert create_resp.status_code == 200
+    note_id = create_resp.json()["id"]
+    
+    # Теперь проверяем её получение
+    response = client.get(f"/notes/{note_id}")
     assert response.status_code == 200
+    assert response.json()["title"] == "Для теста"
 
 def test_create_note():
     response = client.post("/notes", json={"title": "Тестовая заметка", "content": "Привет"})
